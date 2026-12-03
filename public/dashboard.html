@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<<<<<<< HEAD
+<html lang="en">
+=======
+<html lang="id">
+>>>>>>> 0c3a4baebd1e139daa460783a1e25997978fae41
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stream Viewer Dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+<<<<<<< HEAD
+  :root { --accent: #ffffff; --accent2: #bdbdbd; --panel: rgba(18,18,18,.84); }
+  body {
+    margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #080808; color: #f5f5f5; min-height: 100vh; position: relative; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -2;
+    background: url('/background.jpg') center/cover no-repeat, #080808;
+  }
+  body::after {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: rgba(0,0,0,.5);
+  }
+  @keyframes aurora { from { transform: translate(-2%, -1%) scale(1); } to { transform: translate(2%, 2%) scale(1.06); } }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+  header, .toolbar, .bot-card { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  header {
+    padding: 16px 24px; border-bottom: 1px solid rgba(168,85,247,.22);
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; background: rgba(9,11,22,.78); z-index: 10;
+    animation: pageIn .45s ease both;
+  }
+  header h1 {
+    margin: 0; font-size: 18px; font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  header .meta { display: flex; gap: 8px; align-items: center; font-size: 13px; color: #aaa; }
+
+  button {
+    background: rgba(30,36,56,.85); color: #eef3ff; border: 1px solid rgba(148,163,184,.25);
+    padding: 7px 13px; border-radius: 7px; cursor: pointer; font-size: 13px; font-weight: 500;
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background .2s, border-color .2s;
+  }
+  button:hover { background: rgba(56,66,98,.9); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(56,189,248,.18); }
+  button:active { transform: translateY(0) scale(.97); }
+  button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  button.danger { border-color: rgba(244,63,94,.45); color: #fda4af; }
+  button.danger:hover { background: rgba(159,18,57,.55); box-shadow: 0 6px 18px rgba(244,63,94,.22); }
+  button.success { border-color: rgba(52,211,153,.45); color: #6ee7b7; }
+  button.success:hover { background: rgba(6,95,70,.6); box-shadow: 0 6px 18px rgba(52,211,153,.22); }
+  button.warn { border-color: rgba(251,191,36,.45); color: #fcd34d; }
+  button.warn:hover { background: rgba(146,64,14,.5); box-shadow: 0 6px 18px rgba(251,191,36,.22); }
+  button.primary { background: linear-gradient(120deg, rgba(56,189,248,.22), rgba(168,85,247,.25)); border-color: rgba(56,189,248,.5); color: #e0f2fe; }
+  button.primary:hover { background: linear-gradient(120deg, #0284c7, #7e22ce); color: #fff; box-shadow: 0 8px 24px rgba(168,85,247,.35); }
+
+  .container { max-width: 1400px; margin: 0 auto; padding: 24px; animation: pageIn .55s ease both; }
+  .toolbar {
+    background: var(--panel); border: 1px solid rgba(168,85,247,.2); border-radius: 12px;
+    padding: 16px; margin-bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    box-shadow: 0 12px 32px rgba(0,0,0,.22); transition: border-color .25s;
+  }
+  .toolbar:hover { border-color: rgba(56,189,248,.38); }
+  .toolbar h3 { margin: 0 8px 0 0; font-size: 14px; min-width: 150px; color: #dbeafe; }
+  .toolbar input {
+    background: rgba(7,9,18,.8); border: 1px solid rgba(148,163,184,.22); color: #f1f5ff;
+    padding: 8px 12px; border-radius: 7px; font-size: 13px; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .toolbar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,.16); }
+
+  .grid-bots { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); }
+  .bot-card {
+    background: linear-gradient(155deg, rgba(17,21,38,.84), rgba(11,13,24,.88));
+    border: 1px solid rgba(148,163,184,.2); border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s;
+  }
+  .bot-card.entering { animation: cardIn .42s cubic-bezier(.2,.8,.2,1) both; }
+  .bot-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 16px 36px rgba(0,0,0,.4), 0 0 24px rgba(56,189,248,.14); }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+
+  .bot-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .bot-profile { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+    background: #262a33; border: 2px solid #2b303c; flex-shrink: 0;
+    transition: transform .25s, border-color .25s;
+  }
+  .bot-card:hover .avatar { transform: scale(1.1) rotate(3deg); border-color: var(--accent); }
+  .bot-title { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bot-handle { font-size: 12px; color: #a8b0c0; margin-top: 1px; }
+  .bot-sub { font-size: 11px; color: #7a808e; margin-top: 2px; word-break: break-all; }
+  .badges { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .badge {
+    display: inline-block; padding: 3px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .badge:hover { transform: scale(1.06); }
+  .badge.watching, .badge.viewer-on { box-shadow: 0 0 12px rgba(52,211,153,.35); }
+  .badge.starting, .badge.stopped { background: #2a2d36; color: #8a8f9c; }
+  .badge.connecting, .badge.connected { background: #1e3a5f; color: #4dabf7; }
+  .badge.watching, .badge.viewer-on { background: #1b4332; color: #69db7c; }
+  .badge.reconnecting { background: #4a3a1e; color: #f5a623; }
+  .badge.error, .badge.viewer-off { background: #4a1e1e; color: #ff8b8b; }
+
+  .form-grid { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; font-size: 13px; align-items: center; }
+  .form-grid label { color: #8a8f9c; font-size: 11px; text-transform: uppercase; }
+  .form-grid input, .form-grid select {
+    width: 100%; background: #0f1116; border: 1px solid #262a33; color: #e6e9ef;
+    padding: 6px 8px; border-radius: 4px; font-size: 12px;
+  }
+  .form-grid input:focus, .form-grid select:focus { border-color: #4dabf7; outline: none; }
+
+=======
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f1116; color: #e6e9ef; min-height: 100vh;
+  }
+  header {
+    padding: 16px 24px; border-bottom: 1px solid #1f232b;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; background: #0f1116; z-index: 10;
+  }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  header .meta { display: flex; gap: 16px; align-items: center; font-size: 13px; color: #8a8f9c; }
+  button {
+    background: #262a33; color: #e6e9ef; border: 1px solid #363b46;
+    padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px;
+    transition: background .15s;
+  }
+  button:hover { background: #363b46; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.danger { border-color: #4a1e1e; color: #ff8b8b; }
+  button.danger:hover { background: #4a1e1e; }
+  button.success { border-color: #1b4332; color: #69db7c; }
+  button.success:hover { background: #1b4332; }
+  main { padding: 24px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
+  .account {
+    background: #161920; border: 1px solid #262a33; border-radius: 10px;
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .account-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .account-title { font-weight: 600; font-size: 15px; }
+  .account-sub { font-size: 12px; color: #8a8f9c; margin-top: 2px; word-break: break-all; }
+  .badge {
+    display: inline-block; padding: 3px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+  }
+  .badge.starting     { background: #2a2d36; color: #8a8f9c; }
+  .badge.connecting   { background: #1e3a5f; color: #4dabf7; }
+  .badge.connected    { background: #1e3a5f; color: #4dabf7; }
+  .badge.watching     { background: #1b4332; color: #52c41a; }
+  .badge.reconnecting { background: #4a3a1e; color: #f5a623; }
+  .badge.error        { background: #4a1e1e; color: #ff6b6b; }
+  .badge.stopped      { background: #2a2d36; color: #8a8f9c; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 13px; }
+  .grid .label { color: #8a8f9c; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+  .grid .value { color: #e6e9ef; word-break: break-all; }
+>>>>>>> 0c3a4baebd1e139daa460783a1e25997978fae41
+  .viewers {
+    background: #10131a; border: 1px solid #262a33; border-radius: 6px;
+    padding: 8px 12px; font-size: 12px;
+  }
+  .viewers .head { color: #8a8f9c; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+  .viewers .item {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #1b4332; color: #69db7c; padding: 3px 8px; border-radius: 4px;
+    font-family: monospace; font-size: 11px; margin: 2px 4px 2px 0;
+  }
+  .viewers .empty { color: #5a5f6c; font-style: italic; }
+<<<<<<< HEAD
+
+  .error-box {
+    background: #2a1a1a; border: 1px solid #4a1e1e; border-radius: 6px;
+    padding: 8px 12px; font-size: 12px; color: #ff8b8b; font-family: monospace;
+    max-height: 70px; overflow-y: auto;
+  }
+  .actions { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+  .empty-state { text-align: center; padding: 60px; color: #8a8f9c; grid-column: 1/-1; }
+  .empty-state::before { content: ''; display: block; width: 24px; height: 24px; margin: 0 auto 14px; border: 3px solid #2b303c; border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+=======
+  .error-box {
+    background: #2a1a1a; border: 1px solid #4a1e1e; border-radius: 6px;
+    padding: 8px 12px; font-size: 12px; color: #ff8b8b; font-family: monospace;
+    max-height: 80px; overflow-y: auto;
+  }
+  .actions { display: flex; gap: 8px; margin-top: auto; }
+  .empty-state { text-align: center; padding: 60px; color: #8a8f9c; grid-column: 1/-1; }
+>>>>>>> 0c3a4baebd1e139daa460783a1e25997978fae41
+</style>
+</head>
+<body>
+<header>
+<<<<<<< HEAD
+  <h1>Stream Viewer Selfbot Dashboard</h1>
+  <div class="meta">
+    <span id="uptime">uptime: ...</span>
+    <span id="lastRefresh">updated: ...</span>
+    <button id="refreshBtn" title="Refresh dashboard">↻</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="toolbar">
+    <h3>+ Add Account</h3>
+    <input type="password" id="newToken" placeholder="Discord Token..." style="flex:2; min-width:220px;" />
+    <input type="text" id="newChannel" placeholder="Voice Channel ID" style="flex:1; min-width:150px;" />
+    <input type="text" id="newStreamer" placeholder="Streamer ID (optional)" style="flex:1; min-width:150px;" />
+    <button id="addBtn" class="primary">Add & Start</button>
+  </div>
+
+  <div class="toolbar">
+    <h3>Account Filter</h3>
+    <input type="search" id="accountSearch" placeholder="Search username or ID..." style="flex:1; min-width:220px;" />
+    <button id="clearSearchBtn">Clear</button>
+  </div>
+
+  <div class="toolbar">
+    <h3>Bulk Controls</h3>
+    <input type="text" id="bulkChannel" placeholder="Target Voice Channel ID..." style="flex:1; min-width:180px;" />
+    <button id="bulkMoveBtn" class="primary">Move All Rooms</button>
+    <button id="bulkViewerOn" class="success">All Viewers ON</button>
+    <button id="bulkViewerOff" class="warn">All Viewers OFF</button>
+  </div>
+
+  <div class="grid-bots" id="botsContainer">
+    <div class="empty-state">Loading accounts...</div>
+  </div>
+</div>
+
+<script>
+const $container = document.getElementById('botsContainer');
+const $uptime = document.getElementById('uptime');
+const $lastRefresh = document.getElementById('lastRefresh');
+const FALLBACK_AVATAR = 'https://cdn.discordapp.com/embed/avatars/0.png';
+=======
+  <h1>🎬 Stream Viewer Dashboard</h1>
+  <div class="meta">
+    <span id="uptime">uptime: ...</span>
+    <span id="lastRefresh">refresh: ...</span>
+    <button id="refreshBtn">Refresh</button>
+  </div>
+</header>
+<main id="accounts"><div class="empty-state">Memuat...</div></main>
+
+<script>
+const $accounts = document.getElementById('accounts');
+const $uptime = document.getElementById('uptime');
+const $lastRefresh = document.getElementById('lastRefresh');
+
+>>>>>>> 0c3a4baebd1e139daa460783a1e25997978fae41
+function fmtDuration(ms) {
+  if (ms < 0 || !isFinite(ms)) return '-';
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (d > 0) return `${d}d ${h}h ${m}m`;
+  if (h > 0) return `${h}h ${m}m ${sec}s`;
+  if (m > 0) return `${m}m ${sec}s`;
+  return `${sec}s`;
+}
+<<<<<<< HEAD
+function fmtAgo(ts) { return ts ? fmtDuration(Date.now() - ts) + ' ago' : '-'; }
+=======
+function fmtAgo(ts) {
+  if (!ts) return '-';
+  return fmtDuration(Date.now() - ts) + ' lalu';
+}
+>>>>>>> 0c3a4baebd1e139daa460783a1e25997978fae41
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+<<<<<<< HEAD
+function renderViewers(bot) {
+  if (!bot.viewerEnabled) {
+    return `<div class="viewers"><div class="head">Stream Viewer (OFF)</div><div class="empty">Viewer is OFF (bot stays in voice room)</div></div>`;
+  }
+  const ids = bot.currentStreamUsernames || bot.currentStreamUserIds || [];
+  if (ids.length === 0) {
+    return `<div class="viewers"><div class="head">Watching (0)</div><div class="empty">No active stream in room</div></div>`;
+  }
+  const items = ids.map(id => `<span class="item">${esc(id)}</span>`).join('');
+  return `<div class="viewers"><div class="head">Watching (${ids.length})</div>${items}</div>`;
+}
+
+function renderBotCard(bot) {
+  const statusBadge = `<span class="badge ${esc(bot.status)}">${esc(bot.status)}</span>`;
+  const viewerBadge = `<span class="badge ${bot.viewerEnabled ? 'viewer-on' : 'viewer-off'}">viewer ${bot.viewerEnabled ? 'on' : 'off'}</span>`;
+  const lastErr = bot.errors && bot.errors.length
+    ? `<div class="error-box">${esc(bot.errors[bot.errors.length - 1].message)}<br><small>${fmtAgo(bot.errors[bot.errors.length - 1].at)}</small></div>`
+    : '';
+  const avatar = esc(bot.avatarUrl || FALLBACK_AVATAR);
+  const displayName = esc(bot.username || bot.tag || '(offline)');
+  const handle = bot.tag && bot.tag !== bot.username ? `<div class="bot-handle">@${esc(bot.tag)}</div>` : '';
+
+  return `
+  <div class="bot-card" data-id="${bot.id}">
+    <div class="bot-header">
+      <div class="bot-profile">
+        <img class="avatar" src="${avatar}" alt="${displayName}" onerror="this.src='${FALLBACK_AVATAR}'" />
+        <div style="min-width:0;">
+          <div class="bot-title">${displayName}</div>
+          ${handle}
+          <div class="bot-sub">Token: ${esc(bot.tokenMask)}${bot.userId ? ' · ID: ' + esc(bot.userId) : ''}</div>
+        </div>
+      </div>
+      <div class="badges">${viewerBadge}${statusBadge}</div>
+    </div>
+
+    <div class="form-grid">
+      <label>Replace Token</label>
+      <input type="password" class="cfg-token" placeholder="Leave blank to keep (${esc(bot.tokenMask)})" />
+
+      <label>Room (Channel)</label>
+      <input type="text" class="cfg-channel" value="${esc(bot.channelId || '')}" placeholder="Voice Channel ID" />
+
+      <label>Streamer ID</label>
+      <input type="text" class="cfg-streamer" value="${esc(bot.streamerId || '')}" placeholder="Empty = All Streamers" />
+
+      <label>Mute / Deaf</label>
+      <div style="display:flex; gap:6px;">
+        <select class="cfg-mute">
+          <option value="true" ${bot.mute ? 'selected' : ''}>Mute: ON</option>
+          <option value="false" ${!bot.mute ? 'selected' : ''}>Mute: OFF</option>
+        </select>
+        <select class="cfg-deaf">
+          <option value="true" ${bot.deaf ? 'selected' : ''}>Deaf: ON</option>
+          <option value="false" ${!bot.deaf ? 'selected' : ''}>Deaf: OFF</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:12px; color:#8a8f9c; display:flex; justify-content:space-between;">
+      <span>Uptime: <strong>${fmtDuration(Date.now() - bot.startedAt)}</strong></span>
+      <span>Reconnects: <strong>${bot.totalReconnects}x</strong></span>
+      <span>Joins: <strong>${bot.totalJoins}x</strong></span>
+    </div>
+
+    ${renderViewers(bot)}
+    ${lastErr}
+
+    <div class="actions">
+      <button class="primary" data-action="save" data-id="${bot.id}">Move Room / Save</button>
+      <button class="${bot.viewerEnabled ? 'warn' : 'success'}" data-action="toggle-viewer" data-enabled="${!bot.viewerEnabled}" data-id="${bot.id}">
+        ${bot.viewerEnabled ? 'Viewer OFF' : 'Viewer ON'}
+      </button>
+      <button class="success" data-action="reconnect" data-id="${bot.id}">Reconnect</button>
+      ${bot.status === 'stopped'
+        ? `<button data-action="start" data-id="${bot.id}">Start</button>`
+        : `<button class="danger" data-action="stop" data-id="${bot.id}">Stop</button>`
+      }
+      <button class="danger" data-action="delete" data-id="${bot.id}">Delete</button>
+=======
+function renderViewers(ids) {
+  if (!ids || ids.length === 0) {
+    return `<div class="viewers"><div class="head">Menonton (0)</div><div class="empty">Belum ada streamer</div></div>`;
+  }
+  const items = ids.map(id => `<span class="item">👁 ${esc(id)}</span>`).join('');
+  return `<div class="viewers"><div class="head">Menonton (${ids.length})</div>${items}</div>`;
+}
+
+function renderCard(acc) {
+  const statusBadge = `<span class="badge ${esc(acc.status)}">${esc(acc.status)}</span>`;
+  const lastError = acc.errors && acc.errors.length
+    ? `<div class="error-box">${esc(acc.errors[acc.errors.length - 1].message)}<br><small>${fmtAgo(acc.errors[acc.errors.length-1].at)}</small></div>`
+    : '';
+  const uptimeMs = acc.startedAt ? (Date.now() - acc.startedAt) : 0;
+  const joinedSince = acc.joinedAt ? fmtAgo(acc.joinedAt) : '-';
+  const streamerLabel = acc.streamerId ? esc(acc.streamerId) : '<em>SEMUA</em>';
+
+  return `
+  <div class="account" data-index="${acc.index}">
+    <div class="account-header">
+      <div>
+        <div class="account-title">Akun #${acc.index + 1}</div>
+        <div class="account-sub">${esc(acc.tag || '(loading)')}${acc.userId ? ' · ' + esc(acc.userId) : ''}</div>
+      </div>
+      ${statusBadge}
+    </div>
+
+    <div class="grid">
+      <div><div class="label">Channel</div><div class="value">${esc(acc.channelId || '-')}</div></div>
+      <div><div class="label">Target</div><div class="value">${streamerLabel}</div></div>
+      <div><div class="label">Mute/Deaf</div><div class="value">${acc.selfMute} / ${acc.selfDeaf}</div></div>
+      <div><div class="label">Uptime akun</div><div class="value">${fmtDuration(uptimeMs)}</div></div>
+      <div><div class="label">Reconnect</div><div class="value">${acc.totalReconnects || 0}×</div></div>
+      <div><div class="label">Join</div><div class="value">${acc.totalJoins || 0}×</div></div>
+      <div><div class="label">Voice sejak</div><div class="value">${joinedSince}</div></div>
+      <div><div class="label">Total streamer aktif</div><div class="value">${acc.watchingCount || 0}</div></div>
+    </div>
+
+    ${renderViewers(acc.currentStreamUserIds)}
+    ${lastError}
+
+    <div class="actions">
+      <button data-action="reconnect" data-index="${acc.index}" class="success">Reconnect</button>
+      <button data-action="stop" data-index="${acc.index}" class="danger">Stop</button>
+      <button data-action="start" data-index="${acc.index}">Start</button>
+>>>>>>> 0c3a4baebd1e139daa460783a1e25997978fae41
+    </div>
+  </div>`;
+}
+
+function render(data) {
+<<<<<<< HEAD
+  window.latestBots = data.bots || [];
+  $uptime.textContent = 'uptime: ' + fmtDuration(data.uptime * 1000);
+  $lastRefresh.textContent = 'updated: ' + new Date(data.now).toLocaleTimeString('en-US');
+
+  const active = document.activeElement;
+  if (active && $container.contains(active) && (active.tagName === 'INPUT' || active.tagName === 'SELECT')) {
+    return;
+  }
+
+  const bots = data.bots || [];
+  if (bots.length === 0) {
+    $container.innerHTML = '<div class="empty-state">No accounts added yet. Enter a Discord token above.</div>';
+    return;
+  }
+  const prevIds = new Set([...$container.querySelectorAll('.bot-card')].map(el => el.dataset.id));
+  $container.innerHTML = bots.map(renderBotCard).join('');
+  [...$container.querySelectorAll('.bot-card')].forEach((card, i) => {
+    if (!prevIds.has(card.dataset.id)) {
+      card.classList.add('entering');
+      card.style.animationDelay = `${Math.min(i * 45, 300)}ms`;
+    }
+  });
+}
+
+async function apiPost(url, body) {
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : '{}',
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+
+async function loadState(force = false) {
+  if (refreshInProgress) return;
+  refreshInProgress = true;
+  try {
+    const r = await fetch('/api/state', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    if (force && document.activeElement) document.activeElement.blur();
+    render(data);
+  } catch (e) {
+    $container.innerHTML = `<div class="empty-state">Failed to load: ${esc(e.message)}</div>`;
+  } finally {
+    refreshInProgress = false;
+  }
+}
+
+document.getElementById('refreshBtn').onclick = () => loadState(true);
+
+document.getElementById('accountSearch').oninput = (e) => {
+  const query = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.bot-card').forEach(card => {
+    const bot = (window.latestBots || []).find(item => item.id === card.dataset.id);
+    const text = bot ? `${bot.username} ${bot.tag} ${bot.userId} ${bot.channelId}`.toLowerCase() : '';
+    card.style.display = !query || text.includes(query) ? '' : 'none';
+  });
+};
+document.getElementById('clearSearchBtn').onclick = () => {
+  document.getElementById('accountSearch').value = '';
+  document.querySelectorAll('.bot-card').forEach(card => card.style.display = '');
+};
+
+document.getElementById('addBtn').onclick = async () => {
+  const token = document.getElementById('newToken').value.trim();
+  const channelId = document.getElementById('newChannel').value.trim();
+  const streamerId = document.getElementById('newStreamer').value.trim();
+  if (!token) return alert('Token is required!');
+  try {
+    await apiPost('/api/bots/add', { token, channelId, streamerId });
+    document.getElementById('newToken').value = '';
+    loadState(true);
+  } catch (e) {
+    alert('Failed to add account: ' + e.message);
+  }
+};
+
+document.getElementById('bulkMoveBtn').onclick = async () => {
+  const channelId = document.getElementById('bulkChannel').value.trim();
+  if (!channelId) return alert('Enter a target Channel ID!');
+  try {
+    await apiPost('/api/bots/move-all', { channelId });
+    loadState(true);
+  } catch (e) {
+    alert('Failed to move all rooms: ' + e.message);
+  }
+};
+
+document.getElementById('bulkViewerOn').onclick = async () => {
+  try { await apiPost('/api/bots/viewer-all', { enabled: true }); loadState(true); }
+  catch (e) { alert('Failed: ' + e.message); }
+};
+
+document.getElementById('bulkViewerOff').onclick = async () => {
+  try { await apiPost('/api/bots/viewer-all', { enabled: false }); loadState(true); }
+  catch (e) { alert('Failed: ' + e.message); }
+};
+
+$container.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const id = btn.dataset.id;
+  const card = btn.closest('.bot-card');
+
+  btn.disabled = true;
+  try {
+    if (action === 'save') {
+      const token = card.querySelector('.cfg-token').value.trim();
+      const channelId = card.querySelector('.cfg-channel').value.trim();
+      const streamerId = card.querySelector('.cfg-streamer').value.trim();
+      const mute = card.querySelector('.cfg-mute').value === 'true';
+      const deaf = card.querySelector('.cfg-deaf').value === 'true';
+      await apiPost(`/api/bots/${id}/config`, { token: token || undefined, channelId, streamerId, mute, deaf });
+      loadState(true);
+    } else if (action === 'toggle-viewer') {
+      await apiPost(`/api/bots/${id}/viewer`, { enabled: btn.dataset.enabled === 'true' });
+      loadState(true);
+    } else {
+      await apiPost(`/api/bots/${id}/${action}`);
+      loadState(true);
+    }
+  } catch (err) {
+    alert('Action failed: ' + err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+let timer = null;
+let refreshTimer = null;
+let refreshInProgress = false;
+
+function startRefresh() {
+  if (refreshTimer) return;
+  refreshTimer = setInterval(() => {
+    if (!refreshInProgress && !document.hidden) loadState(false);
+  }, 5000);
+}
+function stopRefresh() {
+  clearInterval(refreshTimer);
+  refreshTimer = null;
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopRefresh();
+  else { loadState(false); startRefresh(); }
+});
+loadState(true);
+startRefresh();
+</script>
+</body>
+</html>
+=======
+  const accounts = (data.accounts || []).sort((a, b) => a.index - b.index);
+  if (accounts.length === 0) {
+    $accounts.innerHTML = '<div class="empty-state">Belum ada akun terdaftar.</div>';
+    return;
+  }
+  $accounts.innerHTML = accounts.map(renderCard).join('');
+  $uptime.textContent = 'uptime bot: ' + fmtDuration(data.uptime * 1000);
+  $lastRefresh.textContent = 'refresh: ' + new Date(data.now).toLocaleTimeString('id-ID');
+}
+
+async function load() {
+  try {
+    const r = await fetch('/api/state', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    render(await r.json());
+  } catch (e) {
+    $accounts.innerHTML = `<div class="empty-state">Gagal memuat: ${esc(e.message)}</div>`;
+  }
+}
+
+async function doAction(index, action) {
+  const btns = document.querySelectorAll(`button[data-index="${index}"]`);
+  btns.forEach(b => b.disabled = true);
+  try {
+    const r = await fetch(`/api/account/${index}/${action}`, { method: 'POST' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    setTimeout(load, 800);
+  } catch (e) {
+    alert(`Gagal ${action} akun #${index + 1}: ${e.message}`);
+  } finally {
+    btns.forEach(b => b.disabled = false);
+  }
+}
+
+$accounts.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  doAction(parseInt(btn.dataset.index, 10), btn.dataset.action);
+});
+document.getElementById('refreshBtn').onclick = load;
+
+let intervalId = null;
+function startAutoRefresh() { if (!intervalId) intervalId = setInterval(load, 2000); }
+function stopAutoRefresh() { if (intervalId) { clearInterval(intervalId); intervalId = null; } }
+document.addEventListener('visibilitychange', () => document.hidden ? stopAutoRefresh() : (startAutoRefresh(), load()));
+startAutoRefresh();
+load();
+</script>
+</body>
+</html>
+>>>>>>> 0c3a4baebd1e139daa460783a1e25997978fae41

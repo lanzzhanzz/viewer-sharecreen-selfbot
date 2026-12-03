@@ -1,0 +1,17 @@
+{
+  "name": "viewer-sharescreen-selfbot @lanzzhanzz",
+  "version": "1.0.0",
+  "description": "Multi-account Discord selfbot stream viewer with dynamic dashboard (add token, switch room, viewer on/off)",
+  "main": "viewer.js",
+  "scripts": {
+    "start": "node viewer.js",
+    "test": "node --test test/viewer.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "discord.js-selfbot-youtsuho-v13": "^3.6.4",
+    "dotenv": "^16.4.5"
+  }
+}
