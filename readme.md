@@ -12,7 +12,7 @@ Room-stay bots and screen-share viewers—perfect for boosting a streamer's badg
 
 <!-- Dashboard Screenshot -->
 <p align="center">
-  <img src="https://cdn.discordapp.com/attachments/1568153147870937110/1578012496416079873/image.png?ex=6b12a629&is=6b1154a9&hm=76b84c0be4f8150f6de67bfef849fef8ceb380018a81502a237517b211f44d83" width="100%" alt="Dashboard">
+  <img src="https://discord.com/channels/1544302946970243176/1568153147870937110/1578457848680161321" width="100%" alt="Dashboard">
 </p>
 
 ## Features
