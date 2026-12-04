@@ -11,7 +11,7 @@ Room-stay bots and screen-share viewers—perfect for boosting a streamer's badg
 ## Screenshots
 
 <!-- Dashboard Screenshot -->
-<video src="https://streamable.com/rjsba0" controls width="100%">
+<video src="[https://streamable.com/rjsba0](https://go.screenpal.com/watch/cOlfbonal7o)" controls width="100%">
   Your browser does not support video playback.
 </video>
 ## Features
