@@ -11,10 +11,10 @@ Room-stay bots and screen-share viewers—perfect for boosting a streamer's badg
 ## Screenshots
 
 <!-- Dashboard Screenshot -->
-<video src="[https://streamable.com/rjsba0](https://go.screenpal.com/watch/cOlfbonal7o)" controls width="100%">
+<video src="https://go.screenpal.com/watch/cOlfbonal7o" controls width="100%">
   Your browser does not support video playback.
 </video>
-## Features
+##Features
 
 - **Dashboard Monitoring** — Web-based dashboard for monitoring account and streaming status.
 - **Custom Port** — Configurable dashboard port.
