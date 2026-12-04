@@ -11,10 +11,9 @@ Room-stay bots and screen-share viewers—perfect for boosting a streamer's badg
 ## Screenshots
 
 <!-- Dashboard Screenshot -->
-<p align="center">
-  <img src="https://discord.com/channels/1544302946970243176/1568153147870937110/1578457848680161321" width="100%" alt="Dashboard">
-</p>
-
+<video src="https://streamable.com/rjsba0" controls width="100%">
+  Your browser does not support video playback.
+</video>
 ## Features
 
 - **Dashboard Monitoring** — Web-based dashboard for monitoring account and streaming status.
